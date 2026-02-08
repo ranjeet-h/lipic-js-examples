@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lipic CDN Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/lipic-js@1.1.1/dist/lipic-js.iife.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <p class="eyebrow">lipic-js CDN</p>
+        <h1>Vanilla JS Transliteration Demo</h1>
+        <p class="sub">Type in any field below. Transliteration is applied to input, textarea, and contenteditable.</p>
+
+        <div class="controls">
+          <label for="language">Language</label>
+          <select id="language" name="language">
+            <option value="hi">Hindi (hi)</option>
+            <option value="mr">Marathi (mr)</option>
+            <option value="bn">Bengali (bn)</option>
+            <option value="gu">Gujarati (gu)</option>
+            <option value="pa">Punjabi (pa)</option>
+            <option value="ta">Tamil (ta)</option>
+            <option value="te">Telugu (te)</option>
+            <option value="kn">Kannada (kn)</option>
+            <option value="ml">Malayalam (ml)</option>
+            <option value="ur">Urdu (ur)</option>
+          </select>
+        </div>
+
+        <div class="grid">
+          <label>
+            <span>Text Input</span>
+            <input
+              type="text"
+              placeholder="Type here..."
+              autocorrect="off"
+              autocapitalize="none"
+              autocomplete="off"
+              spellcheck="false"
+              inputmode="text"
+            />
+          </label>
+          <label class="wide">
+            <span>Textarea</span>
+            <textarea
+              rows="4"
+              placeholder="Write a paragraph..."
+              autocorrect="off"
+              autocapitalize="none"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+          </label>
+
+          <div class="wide">
+            <span>Contenteditable</span>
+            <div
+              class="editable"
+              contenteditable="true"
+              role="textbox"
+              aria-label="Editable transliteration area"
+            ></div>
+          </div>
+        </div>
+
+        <p id="status" class="status">Initializing transliteration...</p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

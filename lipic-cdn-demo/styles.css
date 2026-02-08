@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  --bg: #020617;
+  --panel: #0f172a;
+  --panel-border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.15), transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.12), transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(900px, 100%);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 28px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 16px 60px rgba(2, 6, 23, 0.6);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.controls {
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+  max-width: 260px;
+}
+
+.grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+label,
+.wide {
+  display: grid;
+  gap: 8px;
+}
+
+span,
+label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+input,
+textarea,
+select,
+.editable {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: var(--text);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editable {
+  min-height: 110px;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.editable:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+.status {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: span 1;
+  }
+}
